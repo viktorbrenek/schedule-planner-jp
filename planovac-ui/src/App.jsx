@@ -3,15 +3,19 @@ import React from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Dashboard from './Dashboard';
 import SchedulePlanner from './SchedulePlanner';
+import RuleEditor from './RuleEditor'; // <-- NOVÝ IMPORT
 
 function App() {
   return (
     <Routes>
-      {/* Hlavní stránka (naše stará "App") */}
+      {/* Hlavní stránka (Nástěnka) */}
       <Route path="/" element={<Dashboard />} />
       
-      {/* Nová stránka pro plánovač (všimněte si :id v adrese) */}
+      {/* Stránka plánovače (Kalendář) */}
       <Route path="/schedule/:id" element={<SchedulePlanner />} />
+
+      {/* NOVÁ STRÁNKA: Editor Pravidel */}
+      <Route path="/schedule/:id/rules" element={<RuleEditor />} />
     </Routes>
   );
 }

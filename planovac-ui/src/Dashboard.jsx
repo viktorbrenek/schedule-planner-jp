@@ -134,18 +134,24 @@ function Dashboard() { // Přejmenovali jsme komponentu na "Dashboard"
                 </tr>
               </thead>
               <tbody>
-                {schedules.map((s) => (
-                  <tr key={s.id}>
-                    <td>{monthNames[s.month]} {s.year}</td>
-                    <td>
-                      {/* ZMĚNA: Tlačítko je teď odkaz (Link) na novou stránku */}
-                      <Link to={`/schedule/${s.id}`}>
-                        <button>Otevřít</button>
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
+                    {schedules.map((s) => (
+                      <tr key={s.id}>
+                        <td>{monthNames[s.month]} {s.year}</td>
+                        <td>
+                          {/* Odkaz na plánovač */}
+                          <Link to={`/schedule/${s.id}`}>
+                            <button>Otevřít plánovač</button>
+                          </Link>
+                        </td>
+                        <td>
+                          {/* NOVÝ ODKAZ NA EDITOR PRAVIDEL */}
+                          <Link to={`/schedule/${s.id}/rules`}>
+                            <button style={{backgroundColor: '#eee'}}>Spravovat pravidla</button>
+                          </Link>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
             </table>
           )}
         </div>
